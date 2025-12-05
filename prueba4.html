@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lista de regalos - Fede & Delfi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-light: linear-gradient(135deg, #f5f3ff, #e0f2fe);
+      --bg-dark: #020617;
+      --card-light: rgba(255, 255, 255, 0.9);
+      --card-dark: rgba(15, 23, 42, 0.9);
+      --text-light: #111827;
+      --text-muted-light: #4b5563;
+      --text-dark: #e5e7eb;
+      --text-muted-dark: #9ca3af;
+      --accent: #6366f1;
+      --accent-soft: rgba(79, 70, 229, 0.06);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.06s ease, box-shadow 0.06s ease, border-color 0.15s ease;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+    }
+
+    body.dark .chip-btn {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: #374151;
+      color: var(--text-dark);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .chip-btn:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #4f46e5;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    body.dark .tag {
+      background: rgba(129, 140, 248, 0.2);
+      color: #a5b4fc;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 6px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted-light);
+      margin-bottom: 6px;
+    }
+
+    body.dark .subtitle {
+      color: var(--text-muted-dark);
+    }
+
+    .date {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    body.dark .date {
+      color: #9ca3af;
+    }
+
+    .alias-box {
+      margin: 20px auto 20px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    body.dark .alias-box {
+      background: #020617;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
+      border: 1px solid #1f2937;
+    }
+
+    .alias-label {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    body.dark .alias-label {
+      color: #9ca3af;
+    }
+
+    .alias-value {
+      font-weight: 600;
+      color: #111827;
+      background: #eef2ff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+    }
+
+    body.dark .alias-value {
+      background: #111827;
+      color: #e5e7eb;
+    }
+
+    .copy-btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      background: #4f46e5;
+      color: white;
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.15s ease;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
+    }
+
+    .copy-btn:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    body.dark .copy-btn {
+      box-shadow: 0 3px 12px rgba(55, 48, 163, 0.9);
+    }
+
+    /* Cuenta regresiva */
+    .countdown-box {
+      margin: 0 auto 20px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12);
+    }
+
+    body.dark .countdown-box {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-dark);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+      border: 1px solid #1f2937;
+    }
+
+    .countdown-label {
+      font-weight: 500;
+    }
+
+    .countdown-value {
+      font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+    }
+
+    /* CONTROLES */
+    .controls {
+      margin-bottom: 20px;
+    }
+
+    .controls-inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .filters-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .filters-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    body.dark .filter-group {
+      color: #9ca3af;
+    }
+
+    .filter-group label {
+      font-weight: 500;
+    }
+
+    .filter-group select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      background: white;
+      min-width: 180px;
+    }
+
+    body.dark .filter-group select {
+      background: #020617;
+      border-color: #374151;
+      color: var(--text-dark);
+    }
+
+    .filter-group select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.4);
+    }
+
+    .available-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      color: #6b7280;
+    }
+
+    body.dark .available-toggle {
+      color: #9ca3af;
+    }
+
+    .available-toggle input {
+      cursor: pointer;
+    }
+
+    /* Grid de regalos */
+    .gifts-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .gift-card {
+      background: var(--card-light);
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.1s ease;
+    }
+
+    body.dark .gift-card {
+      background: var(--card-dark);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .gift-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .gift-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+
+    .gift-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .gift-name {
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    .gift-price {
+      font-size: 0.9rem;
+      color: #4f46e5;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    body.dark .gift-price {
+      color: #a5b4fc;
+    }
+
+    .gift-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted-light);
+      min-height: 34px;
+    }
+
+    body.dark .gift-desc {
+      color: var(--text-muted-dark);
+    }
+
+    .progress-container {
+      margin-top: 4px;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    body.dark .progress-label-row {
+      color: #9ca3af;
+    }
+
+    .progress-bar-outer {
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 10px;
+    }
+
+    body.dark .progress-bar-outer {
+      background: #111827;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      transition: width 0.3s ease-out;
+    }
+
+    .progress-amount-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: #6b7280;
+      margin-top: 3px;
+    }
+
+    body.dark .progress-amount-row {
+      color: #9ca3af;
+    }
+
+    .gift-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+      border-top: 1px dashed #e5e7eb;
+      padding-top: 8px;
+    }
+
+    body.dark .gift-actions {
+      border-top-color: #1f2937;
+    }
+
+    .amount-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .amount-input {
+      flex: 1;
+      min-width: 120px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .amount-input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.4);
+    }
+
+    body.dark .amount-input {
+      background: #020617;
+      border-color: #374151;
+      color: var(--text-dark);
+    }
+
+    .gift-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 15px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.06s ease, box-shadow 0.06s ease;
+      box-shadow: 0 3px 12px rgba(99, 102, 241, 0.35);
+      white-space: nowrap;
+    }
+
+    .gift-btn.secondary {
+      background: #e5e7eb;
+      color: #111827;
+      box-shadow: none;
+    }
+
+    body.dark .gift-btn.secondary {
+      background: #1f2937;
+      color: var(--text-dark);
+      border: 1px solid #374151;
+    }
+
+    .gift-btn:disabled,
+    .amount-input:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .gift-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .hint-text {
+      font-size: 0.78rem;
+      color: #6b7280;
+    }
+
+    body.dark .hint-text {
+      color: #9ca3af;
+    }
+
+    .message {
+      font-size: 0.82rem;
+      margin-top: 2px;
+      color: #374151;
+    }
+
+    body.dark .message {
+      color: #e5e7eb;
+    }
+
+    .message strong {
+      color: #111827;
+    }
+
+    body.dark .message strong {
+      color: #f9fafb;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+      z-index: 70;
+    }
+
+    body.dark .toast {
+      background: #020617;
+      border: 1px solid #4b5563;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 12px 40px;
+      }
+
+      .alias-box {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .controls-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 18px;
+      padding: 20px 20px 16px;
+      max-width: 380px;
+      width: 90%;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.35);
+      position: relative;
+    }
+
+    body.dark .modal-content {
+      background: #020617;
+      color: #e5e7eb;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.9);
+      border: 1px solid #1f2937;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: #374151;
+      margin-bottom: 12px;
+    }
+
+    body.dark .modal-body {
+      color: #e5e7eb;
+    }
+
+    .modal-body strong {
+      color: #111827;
+    }
+
+    body.dark .modal-body strong {
+      color: #f9fafb;
+    }
+
+    .modal-alias {
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-alias-code {
+      display: inline-block;
+      background: #eef2ff;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-family: ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+    }
+
+    body.dark .modal-alias-code {
+      background: #111827;
+      color: #e5e7eb;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      border: none;
+      background: transparent;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Barra superior: tema + música -->
+    <div class="top-bar">
+      <button class="chip-btn" id="music-toggle">
+        🎵 Reproducir música
+      </button>
+      <button class="chip-btn" id="theme-toggle">
+        🌙 Modo oscuro
+      </button>
+    </div>
+
+    <header>
+      <div class="tag">Lista de regalos</div>
+      <h1>Fede &amp; Delfi</h1>
+      <p class="subtitle">
+        En vez de regalos físicos, nos ayudás con aportes para nuestra casa nueva y la luna de miel en Disney Orlando. 💜
+      </p>
+      <p class="date">Casamiento · 18 de abril de 2026 · 18:00 hs</p>
+
+      <!-- Cuenta regresiva -->
+      <div class="countdown-box">
+        <span class="countdown-label">Cuenta regresiva:</span>
+        <span class="countdown-value" id="countdown-text">Calculando...</span>
+      </div>
+
+      <div class="alias-box">
+        <span class="alias-label">Alias para transferir:</span>
+        <span class="alias-value" id="alias-text">fedelfi123</span>
+        <button class="copy-btn" id="copy-alias">Copiar alias</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- CONTROLES -->
+      <section class="controls">
+        <div class="controls-inner">
+          <div class="filters-left">
+            <div class="filter-group">
+              <label for="filter-category">Filtrar por tipo de regalo</label>
+              <select id="filter-category">
+                <option value="todos">Todos</option>
+                <option value="casa">Artículos para la casa</option>
+                <option value="vajilla">Vajilla y cocina</option>
+                <option value="disney">Disney y viaje</option>
+                <option value="otros">Otros</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="sort-price">Ordenar por</label>
+              <select id="sort-price">
+                <option value="default">Por defecto</option>
+                <option value="asc">Precio: menor a mayor</option>
+                <option value="desc">Precio: mayor a menor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filters-right">
+            <label class="available-toggle">
+              <input type="checkbox" id="filter-available" />
+              Ver solo regalos disponibles
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="gifts">
+        <div class="gifts-grid" id="gifts-grid">
+          <!-- Las tarjetas se crean con JS -->
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Muchas gracias por acompañarnos en este momento tan especial. ✨
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal para confirmar aporte -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <h2 class="modal-title">¡Perfecto! 💜</h2>
+      <p class="modal-body">
+        Vas a aportar <strong id="modal-amount"></strong> para <strong id="modal-gift-name"></strong>.
+      </p>
+      <p class="modal-alias">
+        Transferí ese monto al alias<br />
+        <span class="modal-alias-code">fedelfi123</span><br />
+        y luego hacé clic en <strong>"Ya transferí"</strong>.
+      </p>
+      <div class="modal-actions">
+        <button class="gift-btn secondary" id="modal-copy-alias">Copiar alias</button>
+        <button class="gift-btn" id="modal-confirm">Ya transferí</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio de fondo (poné acá el MP3 de Beautiful Things) -->
+  <audio id="bg-music" loop>
+    <!-- Ejemplo: reemplazá la línea de abajo por la ruta real a tu archivo mp3 -->
+    <!-- <source src="beautiful-things-benson-boone.mp3" type="audio/mpeg" /> -->
+  </audio>
+
+  <script>
+    // ---- LISTA DE 20 REGALOS ----
+    const gifts = [
+      // Casa
+      {
+        id: "sofa",
+        name: "Sillón del living",
+        price: 1500000,
+        description: "El sillón donde vamos a maratonear series y mates.",
+        messageBase: "Gracias por ayudarnos a comprar el sillón ❤️",
+        image: "https://picsum.photos/seed/sofa/600/400",
+        imageAlt: "Sillón en un living",
+        category: "casa"
+      },
+      {
+        id: "tv",
+        name: "Tele nueva",
+        price: 1200000,
+        description: "Nuestra primera tele grande para el living.",
+        messageBase: "Gracias por sumar a nuestra tele nueva 📺",
+        image: "https://picsum.photos/seed/tv/600/400",
+        imageAlt: "Televisión en un living",
+        category: "casa"
+      },
+      {
+        id: "cama",
+        name: "Cama matrimonial",
+        price: 1000000,
+        description: "La cama donde vamos a descansar después de cada día.",
+        messageBase: "Gracias por ayudarnos con la cama 🛏️",
+        image: "https://picsum.photos/seed/cama/600/400",
+        imageAlt: "Dormitorio con cama matrimonial",
+        category: "casa"
+      },
+      {
+        id: "mesa-comedor",
+        name: "Mesa del comedor",
+        price: 800000,
+        description: "Para recibir a la familia y amigos en casa.",
+        messageBase: "Gracias por ayudarnos con la mesa del comedor 🍽️",
+        image: "https://picsum.photos/seed/mesa/600/400",
+        imageAlt: "Mesa de comedor",
+        category: "casa"
+      },
+      {
+        id: "sillas-comedor",
+        name: "Sillas del comedor (6)",
+        price: 600000,
+        description: "Para compartir almuerzos y cenas con invitados.",
+        messageBase: "Gracias por acompañarnos en la mesa 🪑",
+        image: "https://picsum.photos/seed/sillas1/600/400",
+        imageAlt: "Sillas alrededor de una mesa",
+        category: "casa"
+      },
+      {
+        id: "escritorio",
+        name: "Escritorio",
+        price: 400000,
+        description: "Para trabajar y crear desde casa.",
+        messageBase: "Gracias por ayudarnos con el escritorio ✏️",
+        image: "https://picsum.photos/seed/escritorio/600/400",
+        imageAlt: "Escritorio con computadora",
+        category: "casa"
+      },
+      {
+        id: "heladera",
+        name: "Heladera",
+        price: 1200000,
+        description: "Para que nunca falte algo rico en casa.",
+        messageBase: "Gracias por ayudarnos con la heladera 🧊",
+        image: "https://picsum.photos/seed/heladera/600/400",
+        imageAlt: "Cocina con heladera",
+        category: "vajilla"
+      },
+      {
+        id: "lavavajillas",
+        name: "Lavavajillas",
+        price: 900000,
+        description: "Para lavar platos más rápido y disfrutar más.",
+        messageBase: "Gracias por este lavavajillas salvador 🍽️",
+        image: "https://picsum.photos/seed/lavavajillas/600/400",
+        imageAlt: "Lavavajillas en cocina",
+        category: "vajilla"
+      },
+      {
+        id: "vajilla",
+        name: "Vajilla completa",
+        price: 200000,
+        description: "Platos, bowls y más para cada comida.",
+        messageBase: "Gracias por ayudarnos con la vajilla 🍽️",
+        image: "https://picsum.photos/seed/vajilla/600/400",
+        imageAlt: "Platos y vajilla",
+        category: "vajilla"
+      },
+      {
+        id: "cubiertos",
+        name: "Juego de cubiertos",
+        price: 150000,
+        description: "Para que nunca falte un tenedor.",
+        messageBase: "Gracias por ayudarnos con los cubiertos 🍴",
+        image: "https://picsum.photos/seed/cubiertos/600/400",
+        imageAlt: "Cubiertos sobre la mesa",
+        category: "vajilla"
+      },
+      {
+        id: "pava",
+        name: "Pava eléctrica",
+        price: 80000,
+        description: "Indispensable para el mate de cada día.",
+        messageBase: "Gracias por sumarte a nuestros mates ☕",
+        image: "https://picsum.photos/seed/pava/600/400",
+        imageAlt: "Pava eléctrica",
+        category: "vajilla"
+      },
+      {
+        id: "tostadora",
+        name: "Tostadora",
+        price: 80000,
+        description: "Para los desayunos con tostadas crocantes.",
+        messageBase: "Gracias por ayudarnos con la tostadora 🍞",
+        image: "https://picsum.photos/seed/tostadora/600/400",
+        imageAlt: "Tostadora en la cocina",
+        category: "vajilla"
+      },
+
+      // Disney / viaje
+      {
+        id: "vuelos-orlando",
+        name: "Vuelos a Orlando",
+        price: 2000000,
+        description: "El gran viaje a Disney Orlando.",
+        messageBase: "Gracias por ayudarnos a llegar a Disney ✈️",
+        image: "https://picsum.photos/seed/vuelos/600/400",
+        imageAlt: "Avión despegando",
+        category: "disney"
+      },
+      {
+        id: "noche-disney",
+        name: "Noche de hotel en Disney",
+        price: 800000,
+        description: "Una noche más dentro de la magia.",
+        messageBase: "Gracias por regalarnos una noche en Disney 🏰",
+        image: "https://picsum.photos/seed/hotel-disney/600/400",
+        imageAlt: "Hotel temático",
+        category: "disney"
+      },
+      {
+        id: "magic-kingdom",
+        name: "Entradas a Magic Kingdom",
+        price: 700000,
+        description: "El clásico castillo y fuegos artificiales.",
+        messageBase: "Gracias por ayudarnos a conocer Magic Kingdom 🎆",
+        image: "https://picsum.photos/seed/magickingdom/600/400",
+        imageAlt: "Castillo con fuegos artificiales",
+        category: "disney"
+      },
+      {
+        id: "epcot",
+        name: "Entradas a EPCOT",
+        price: 700000,
+        description: "Para viajar por el mundo en un solo día.",
+        messageBase: "Gracias por llevarnos a EPCOT 🌎",
+        image: "https://picsum.photos/seed/epcot/600/400",
+        imageAlt: "Esfera de EPCOT",
+        category: "disney"
+      },
+      {
+        id: "universal",
+        name: "Día en Universal Studios",
+        price: 750000,
+        description: "Harry Potter, Minions y más atracciones.",
+        messageBase: "Gracias por este día en Universal 🎢",
+        image: "https://picsum.photos/seed/universal/600/400",
+        imageAlt: "Parque Universal Studios",
+        category: "disney"
+      },
+      {
+        id: "comidas-disney",
+        name: "Comidas en los parques",
+        price: 300000,
+        description: "Almuerzos y cenas dentro de los parques.",
+        messageBase: "Gracias por invitarnos a comer en Disney 🍔",
+        image: "https://picsum.photos/seed/comida-disney/600/400",
+        imageAlt: "Comida en parque temático",
+        category: "disney"
+      },
+      {
+        id: "photopass",
+        name: "PhotoPass y fotos del viaje",
+        price: 150000,
+        description: "Todas las fotos oficiales del viaje.",
+        messageBase: "Gracias por ayudarnos a guardar estos recuerdos 📷",
+        image: "https://picsum.photos/seed/photopass/600/400",
+        imageAlt: "Fotógrafo tomando foto",
+        category: "disney"
+      },
+
+      // Aporte general
+      {
+        id: "aporte-hogar",
+        name: "Aporte libre para el hogar",
+        price: 100000,
+        description: "Para completar lo que falte en la casa o el viaje.",
+        messageBase: "Gracias por ayudarnos en esta nueva etapa 🤍",
+        image: "https://picsum.photos/seed/aporte/600/400",
+        imageAlt: "Casa acogedora",
+        category: "otros"
+      }
+    ];
+
+    // ---- ESTADO / UTILIDADES ----
+    let currentCategory = "todos";
+    let currentSort = "default";
+    let hideCompleted = false;
+
+    function loadContributions() {
+      const base = {};
+      gifts.forEach(g => (base[g.id] = 0));
+      try {
+        const stored = localStorage.getItem("fedelfi_gifts");
+        if (!stored) return base;
+        const parsed = JSON.parse(stored);
+        return { ...base, ...parsed };
+      } catch (e) {
+        console.warn("No se pudo leer localStorage", e);
+        return base;
+      }
+    }
+
+    const contributions = loadContributions();
+
+    function saveContributions() {
+      try {
+        localStorage.setItem("fedelfi_gifts", JSON.stringify(contributions));
+      } catch (e) {
+        console.warn("No se pudo guardar en localStorage", e);
+      }
+    }
+
+    function formatARS(value) {
+      try {
+        return new Intl.NumberFormat("es-AR", {
+          style: "currency",
+          currency: "ARS",
+          maximumFractionDigits: 0
+        }).format(value);
+      } catch {
+        return "$" + value.toLocaleString("es-AR");
+      }
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    let pendingContribution = null; // { giftId, amount }
+
+    function openModal(gift, amount) {
+      pendingContribution = { giftId: gift.id, amount };
+      document.getElementById("modal-amount").textContent = formatARS(amount);
+      document.getElementById("modal-gift-name").textContent = gift.name;
+      document.getElementById("confirm-modal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("confirm-modal").classList.remove("show");
+      pendingContribution = null;
+    }
+
+    function createGiftCard(gift) {
+      const current = contributions[gift.id] || 0;
+      const percent = Math.min(100, (current / gift.price) * 100);
+      const isComplete = current >= gift.price;
+
+      const card = document.createElement("article");
+      card.className = "gift-card";
+      card.dataset.id = gift.id;
+
+      card.innerHTML = `
+        <img src="${gift.image}" alt="${gift.imageAlt}" class="gift-image" />
+        <div class="gift-title-row">
+          <h2 class="gift-name">${gift.name}</h2>
+          <span class="gift-price">${formatARS(gift.price)}</span>
+        </div>
+        <p class="gift-desc">${gift.description}</p>
+
+        <div class="progress-container">
+          <div class="progress-label-row">
+            <span>Progreso</span>
+            <span>${percent.toFixed(0)}%</span>
+          </div>
+          <div class="progress-bar-outer">
+            <div class="progress-bar-inner" style="width: ${percent}%;"></div>
+          </div>
+          <div class="progress-amount-row">
+            <span>Aportado: <strong>${formatARS(current)}</strong></span>
+            <span>Falta: <strong>${formatARS(Math.max(gift.price - current, 0))}</strong></span>
+          </div>
+        </div>
+
+        <div class="gift-actions">
+          <div class="amount-row">
+            <input
+              type="number"
+              min="0"
+              step="1000"
+              placeholder="Monto que querés aportar"
+              class="amount-input"
+              ${isComplete ? "disabled" : ""}
+            />
+            <button class="gift-btn" ${isComplete ? "disabled" : ""}>
+              ${isComplete ? "Regalo completado" : "Quiero aportar"}
+            </button>
+          </div>
+          <p class="hint-text">
+            1) Elegí cuánto querés aportar.<br />
+            2) Hacé clic en "Quiero aportar" para ver los datos de transferencia.<br />
+            3) Después de transferir, presioná "Ya transferí".
+          </p>
+          <p class="message"><strong>Mensaje:</strong> ${gift.messageBase}</p>
+        </div>
+      `;
+
+      const input = card.querySelector(".amount-input");
+      const button = card.querySelector(".gift-btn");
+
+      if (!isComplete) {
+        button.addEventListener("click", () => {
+          const raw = input.value.trim();
+          const amount = Number(raw);
+
+          if (!raw || isNaN(amount) || amount <= 0) {
+            showToast("Ingresá un monto válido en pesos.");
+            return;
+          }
+
+          openModal(gift, amount);
+        });
+      }
+
+      return card;
+    }
+
+    function getVisibleGifts() {
+      let arr = [...gifts];
+
+      if (currentCategory !== "todos") {
+        arr = arr.filter(g => g.category === currentCategory);
+      }
+
+      if (hideCompleted) {
+        arr = arr.filter(g => (contributions[g.id] || 0) < g.price);
+      }
+
+      if (currentSort === "asc") {
+        arr.sort((a, b) => a.price - b.price);
+      } else if (currentSort === "desc") {
+        arr.sort((a, b) => b.price - a.price);
+      }
+
+      return arr;
+    }
+
+    function renderGifts() {
+      const grid = document.getElementById("gifts-grid");
+      grid.innerHTML = "";
+      getVisibleGifts().forEach(gift => {
+        grid.appendChild(createGiftCard(gift));
+      });
+    }
+
+    // ---- EVENTOS UI ----
+
+    // Copiar alias
+    document.getElementById("copy-alias").addEventListener("click", async () => {
+      const alias = document.getElementById("alias-text").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(alias);
+        showToast("Alias copiado");
+      } catch {
+        showToast("No se pudo copiar, copiálo a mano 🙂");
+      }
+    });
+
+    // Modal: copiar alias
+    document.getElementById("modal-copy-alias").addEventListener("click", async () => {
+      const alias = document.getElementById("alias-text").textContent.trim();
+      try {
+        await navigator.clipboard.writeText(alias);
+        showToast("Alias copiado");
+      } catch {
+        showToast("No se pudo copiar, copiálo a mano 🙂");
+      }
+    });
+
+    // Modal: confirmar "Ya transferí"
+    document.getElementById("modal-confirm").addEventListener("click", () => {
+      if (!pendingContribution) {
+        closeModal();
+        return;
+      }
+      const { giftId, amount } = pendingContribution;
+      contributions[giftId] = (contributions[giftId] || 0) + amount;
+      saveContributions();
+      closeModal();
+      renderGifts();
+      showToast("¡Gracias por tu aporte! 💜");
+    });
+
+    // Cerrar modal
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("confirm-modal").addEventListener("click", (e) => {
+      if (e.target.id === "confirm-modal") {
+        closeModal();
+      }
+    });
+
+    // Filtro categoría
+    document.getElementById("filter-category").addEventListener("change", (e) => {
+      currentCategory = e.target.value;
+      renderGifts();
+    });
+
+    // Orden precio
+    document.getElementById("sort-price").addEventListener("change", (e) => {
+      currentSort = e.target.value;
+      renderGifts();
+    });
+
+    // Ver solo disponibles
+    document.getElementById("filter-available").addEventListener("change", (e) => {
+      hideCompleted = e.target.checked;
+      renderGifts();
+    });
+
+    // Cuenta regresiva: 18 abril 2026 18:00
+    const countdownEl = document.getElementById("countdown-text");
+    const eventDate = new Date(2026, 3, 18, 18, 0, 0);
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = eventDate - now;
+
+      if (diff <= 0) {
+        countdownEl.textContent = "¡Hoy es el gran día! 💍";
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / (3600 * 24));
+      const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      countdownEl.textContent = `${days} días, ${hours} hs, ${minutes} min, ${seconds} seg`;
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Tema oscuro / claro
+    const themeToggleBtn = document.getElementById("theme-toggle");
+
+    function applyTheme(theme) {
+      const body = document.body;
+      if (theme === "dark") {
+        body.classList.add("dark");
+        themeToggleBtn.textContent = "☀️ Modo claro";
+      } else {
+        body.classList.remove("dark");
+        themeToggleBtn.textContent = "🌙 Modo oscuro";
+      }
+    }
+
+    function loadTheme() {
+      try {
+        const stored = localStorage.getItem("fedelfi_theme");
+        return stored || "light";
+      } catch {
+        return "light";
+      }
+    }
+
+    function saveTheme(theme) {
+      try {
+        localStorage.setItem("fedelfi_theme", theme);
+      } catch {}
+    }
+
+    let currentTheme = loadTheme();
+    applyTheme(currentTheme);
+
+    themeToggleBtn.addEventListener("click", () => {
+      currentTheme = currentTheme === "light" ? "dark" : "light";
+      applyTheme(currentTheme);
+      saveTheme(currentTheme);
+    });
+
+    // Música de fondo
+    const musicToggleBtn = document.getElementById("music-toggle");
+    const bgMusic = document.getElementById("bg-music");
+    let isMusicPlaying = false;
+
+    async function toggleMusic() {
+      if (!bgMusic) return;
+      if (!bgMusic.src) {
+        showToast("Agregá el archivo de música en el código para que suene 🎵");
+        return;
+      }
+
+      try {
+        if (!isMusicPlaying) {
+          await bgMusic.play();
+          isMusicPlaying = true;
+          musicToggleBtn.textContent = "⏸️ Pausar música";
+        } else {
+          bgMusic.pause();
+          isMusicPlaying = false;
+          musicToggleBtn.textContent = "🎵 Reproducir música";
+        }
+      } catch (e) {
+        console.warn("No se pudo reproducir la música", e);
+        showToast("Tu navegador bloqueó la reproducción automática. Probá de nuevo 😉");
+      }
+    }
+
+    musicToggleBtn.addEventListener("click", toggleMusic);
+
+    // Inicializar
+    renderGifts();
+  </script>
+</body>
+</html>
